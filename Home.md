@@ -6,6 +6,6 @@ This is a fork of [Expedia's Cyclotron repository](https://github.com/ExpediaInc
   * [Google Charts](https://github.com/smartcommunitylab/cyclotron/wiki/Widgets#google-charts)
 * [Data Sources](https://github.com/smartcommunitylab/cyclotron/wiki/Data-Sources)
   * [OData](https://github.com/smartcommunitylab/cyclotron/wiki/Data-Sources#odata)
-* Parameter-based Interaction
+* [Parameter-based Interaction](https://github.com/smartcommunitylab/cyclotron/wiki/Parameter-based-Interaction)
 * OAuth2 Authentication with AAC
 * Proxying
