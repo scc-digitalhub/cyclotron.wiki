@@ -1,4 +1,3 @@
-# Time Slider
 The Time Slider widget wraps [noUiSlider](https://refreshless.com/nouislider/) JavaScript range slider. The following table illustrates the configuration properties available (required properties are marked in **bold**).
 
 Property                | JSON Key       | Default                | Description
@@ -111,7 +110,3 @@ Event            | Value
     "widget": "slider"
 }
 ```
-
-# OpenLayers Map
-
-# Google Charts
