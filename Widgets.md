@@ -46,7 +46,7 @@ Density  | density  | `1`     | Number of pips in one percent of the slider rang
 Format   | format   | `true`  | Show pip values in the same format as slider format
 
 ### Specific Events
-Events generated exclusively by the Slider Widget. They produce a value that will be stored in the given Parameter. Note that Parameters must be defined beforehand in the Parameters section of the dashboard.
+Events generated exclusively by the Slider Widget (see [Parameter-based Interaction](https://github.com/smartcommunitylab/cyclotron/wiki/Parameter-based-Interaction) for more information). They produce a value that will be stored in the given Parameter. Note that Parameters must be defined beforehand in the Parameters section of the dashboard.
 If the slider has two handles, you can use the *Section* property to specify which handle will generate the event.
 
 Event            | Value
