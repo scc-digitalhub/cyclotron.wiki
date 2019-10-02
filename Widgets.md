@@ -46,7 +46,7 @@ Density  | density  | `1`     | Number of pips in one percent of the slider rang
 Format   | format   | `true`  | Show pip values in the same format as slider format
 
 ### Specific Events
-Events generated exclusively by the Slider Widget (see [Parameter-based Interaction](https://github.com/smartcommunitylab/cyclotron/wiki/Parameter-based-Interaction) for more information). They produce a value that will be stored in the given Parameter. Note that Parameters must be defined beforehand in the Parameters section of the dashboard.
+Events generated exclusively by the Slider Widget (see [Parameter-based Interaction](https://github.com/smartcommunitylab/cyclotron/wiki/Parameter-based-Interaction) page). They produce a value that will be stored in the given Parameter. Note that Parameters must be defined beforehand in the Parameters section of the dashboard.
 If the slider has two handles, you can use the *Section* property to specify which handle will generate the event.
 
 Event            | Value
@@ -54,6 +54,63 @@ Event            | Value
 `dateTimeChange` | Date or time selected with a handle
 
 ## Examples
+### Basic slider with four pips matching slider values
+
+```
+{
+    "maxValue": "2018-03-30",
+    "minValue": "2017-09-10",
+    "momentFormat": "YYYY-MM-DD",
+    "pips": {
+        "density": 2,
+        "mode": "count",
+        "stepped": true,
+        "values": "4"
+    },
+    "widget": "slider"
+}
+```
+
+### Vertical slider with Player and Tooltips
+
+```
+{
+    "direction": "rtl",
+    "maxValue": "2018-03-30",
+    "minValue": "2017-09-10",
+    "momentFormat": "YYYY-MM-DD",
+    "orientation": "vertical",
+    "player": {
+        "interval": 2,
+        "showPlayer": true
+    },
+    "tooltips": true,
+    "widget": "slider"
+}
+```
+
+### Slider with two handles and Parameter generation
+
+```
+{
+    "maxValue": "2017-09-10 23:00",
+    "minValue": "2017-09-10 00:00",
+    "momentFormat": "YYYY-MM-DD HH:mm",
+    "specificEvents": [{
+        "event": "dateTimeChange",
+        "paramName": "lowerValue",
+        "section": "first"
+    }, {
+        "event": "dateTimeChange",
+        "paramName": "upperValue",
+        "section": "second"
+    }],
+    "timeUnit": "hours",
+    "tooltips": true,
+    "twoHandles": true,
+    "widget": "slider"
+}
+```
 
 # OpenLayers Map
 
