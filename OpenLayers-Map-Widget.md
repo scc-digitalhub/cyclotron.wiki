@@ -15,7 +15,7 @@ Projection         | projection                 | `EPSG:3857`   | Projection
 ### Layers
 Layers property defines the layers that will be added to the OpenLayers map. Every layer must have a source, except VectorTile layers. Note that although OpenLayers provides many optional properties to configure layers, the current implementation of the OpenLayers Map Widget does not support all of them. If no layer type nor source are specified, a single Tile layer with an OSM (Open Street Map) source will be added to the map.
 
-Refer to the following table to know how to configure layers:
+The following table lists which sources are valid for each type of layer:
 
 Type       | Source          | Configuration Required | Notes
 ---------- | --------------- | ---------------------- | -----
@@ -46,8 +46,30 @@ VectorTile | VectorTile      | No  |
 The configuration of sources is described in the documentation of [OpenLayers API](https://openlayers.org/en/v4.6.5/apidoc/ol.source.html). Note that the *Configuration* property can contain JavaScript code (see examples).
 
 ### Overlay Groups
+Overlays are elements that will be displayed over the map and attached to a given position. Each of them can have its own style, positioning and content. They are selectable and the Name of the selected overlays can be stored in a Parameter (see [Specific Events](https://github.com/smartcommunitylab/cyclotron/wiki/OpenLayers-Map-Widget#specific-events)).
+
+Every overlay must be part of a *group*, even if there is only one group on the map, and each group of overlays can have one overlay selected at a time. Let's say you want to place some red circles on cities and change them to blue when you click on them: if you want to have only one blue city at a time, you can have all the overlays in one group; if you want to have any number of blue cities at a time, you must add every city in a different group.
+
+Note that overlays within the same group have their own template and style. The concept of group is only related to selection.
+
+Each overlay has the following property:
+
+TODO............
 
 ### Controls
+Controls are graphical elements on a fixed position over the map. They can provide user input or information.
+
+Control       | Description
+------------- | -----------
+Attribution   | Informational button showing the attributions for the map layer sources
+MousePosition | Shows the coordinates of the mouse cursor
+OverviewMap   | Shows an overview of the main map
+ScaleLine     | Shows a scale line with rough Y-axis distances
+Zoom          | Buttons for zoom-in and zoom-out
+ZoomSlider    | Slider for zooming in or out
+ZoomToExtent  | Button for zooming to an extent (default is zooming to zoom 0)
+
+More information on controls can be found in the [OpenLayers API documentation](http://openlayers.org/en/latest/apidoc/ol.control.html), e.g. CSS classes to modify control styles.
 
 ### Data Source Mapping
 
