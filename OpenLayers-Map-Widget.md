@@ -91,27 +91,27 @@ ZoomToExtent  | Button for zooming to an extent (default is zooming to zoom 0)
 More information on controls can be found in the [OpenLayers API documentation](http://openlayers.org/en/latest/apidoc/ol.control.html), e.g. CSS classes to modify control styles.
 
 ### Data Source Mapping
-As an alternative to *Overlay Groups* property, a Data Source can also be used to provide overlays for the map. In this case, a mapping must be provided for the Widget to correctly read the dataset. The dataset structure differs a bit from the Data Sources for the other Widgets. It recalls the same structure of the *Overlay Groups* property, i.e., an array of groups, each one having a unique name, the optional name of an overlay selected at loading and an array of overlays with their own properties (coordinates, CSS class, HTML template, etc.).
+As an alternative to *Overlay Groups* property, a Data Source can also be used to provide overlays for the map. In this case, a mapping must be provided for the Widget to correctly read the dataset. The dataset structure differs a bit from the Data Sources for the other Widgets. It recalls the same structure of the *Overlay Groups* property, i.e., an array of groups, each one having a name, the optional name of an overlay pre-selected at loading and an array of overlays with their own properties (coordinates, CSS class, HTML template, etc.).
 
-The Data Source must return a result in this format:
+The Data Source must return a result like this:
 
 ```
 [{
-    "groupID": "g1",                                   //unique group name
+    "groupID": "g1",                                   //unique group name (will be assigned randomly if missing)
     "selectedOverlay": "ov1",                          //optional
     "overlays": [{                                     //list of overlays
             "css": "my-css-class",
             "cssSelected": "my-css-class-sel",
             "id": "ov1",
-            "content": "<div>Overlay content</div>",
-            "coordinates": [11, 46],
+            "content": "<div>OV 1</div>",
+            "coordinates": [11, 46],                   //alternatively you can have separate X and Y fields
             "positioning": "top-left"
         },
         {
             "css": "my-css-class",
             "cssSelected": "my-css-class-sel",
             "id": "ov2",
-            "content": "<div>Overlay content</div>",
+            "content": "<div>OV 2</div>",
             "coordinates": [10, 45],
             "positioning": "bottom-right"
         }
@@ -119,9 +119,39 @@ The Data Source must return a result in this format:
 }]
 ```
 
-The following Data Source Mapping properties specify which dataset fields contain the pieces of data necessary for configuring the overlays:
+You must use the *Data Source Mapping* property set to specify which dataset fields contain each piece of data necessary for configuring the overlays, that is, how to interpret the keys of the objects returned by the Data Source. The following table illustrates how to configure *Data Source Mapping* properties (required properties are marked in **bold**):
 
+Property                         | JSON Key                 | Description
+-------------------------------- | ------------------------ | --------------
+Identifier Field                 | identifierField          | Name of the field containing a unique identifier for the group. If it is not specified and the datasource provides more that one group, each group will be assigned a random ID.
+Overlay Initially Selected Field | initiallySelectedField   | Name of the field containing the ID of the pre-selected overlay. If not provided, all overlays will have the regular CSS class until one is clicked.
+**Overlay List Field**           | **overlayListField**     | Name of the field containing the list of overlays
+**CSS Class Field**              | **cssClassField**        | Name of the field containing the CSS class for the overlay (must be defined beforehand in the Styles section)
+CSS Class On Selection Field     | cssClassOnSelectionField | Name of the field containing the CSS class for the overlay after its selection (must be defined beforehand in the Styles section)
+Overlay Identifier Field         | overlayIdField           | Name of the field containing a unique identifier for the overlay. If it is not specified, a random ID will be assigned.
+Position Field                   | positionField            | Name of the field containing an array with the coordinates ([x_coord, y_coord]) for the overlay. Use *xField* and *yField* if coordinates are in two separate fields.
+X Coordinate Field               | xField                   | Name of the field containing X coordinate for the overlay
+Y Coordinate Field               | yField                   | Name of the field containing Y coordinate for the overlay
+Positioning Field                | positioningField         | Name of the field containing the overlay positioning
+Template Field                   | templateField            | Name of the field containing the HTML template for the overlay
 
+A widget that uses the Data Source in the example above would need the following *Data Source Mapping*:
+
+```
+"dataSourceMapping": {
+    "identifierField": "groupID",
+    "initiallySelectedField": "selectedOverlay",
+    "overlayListField": "overlays",
+    "cssClassField": "css",
+    "cssClassOnSelectionField": "cssSelected",
+    "overlayIdField": "id",
+    "positionField": "coordinates",
+    "positioningField": "positioning",
+    "templateField": "content"
+}
+```
+
+Note that if the Data Source provides more than one group, each object in the array must have the same keys (e.g. in every object, the group ID can be found in a field named "groupID").
 
 ### Specific Events
 Events generated exclusively by the OpenLayers Widget (see [Parameter-based Interaction](https://github.com/smartcommunitylab/cyclotron/wiki/Parameter-based-Interaction) page). They produce a value that will be stored in the given Parameter. Note that Parameters must be defined beforehand in the Parameters section of the dashboard.
