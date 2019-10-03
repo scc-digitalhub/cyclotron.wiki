@@ -52,9 +52,28 @@ Every overlay must be part of a *group*, even if there is only one group on the 
 
 Note that overlays within the same group have their own template and style. The concept of group is only related to selection.
 
-Each overlay has the following property:
+Each group has the following properties (required properties are marked in **bold**):
 
-TODO............
+Property                   | JSON Key          | Description
+-------------------------- | ----------------- | --------------
+**Name**                   | **name**          | Unique identifier for the group
+Overlay Initially Selected | initiallySelected | Name of the overlay that will be assigned the *CSS Class On Selection* when the page is loaded. If not provided, all overlays will have the regular *CSS Class* until one is clicked. To use this field, you must provide names for the overlays.
+Overlays                   | overlays          | Array of overlays
+
+Each overlay has the following properties (required properties are marked in **bold**):
+
+Property               | JSON Key         | Default    | Description
+---------------------- | ---------------- | ---------- | --------------
+Name                   | name             |            | Unique identifier for the overlay
+**CSS Class**          | **cssClass**     |            | CSS class name (defined beforehand in the Styles section of the dashboard)
+CSS Class On Selection | cssClassSelected |            | Optional CSS class name (defined beforehand in the Styles section of the dashboard) to apply when the overlay is selected
+Position               | position         |            | X and Y coordinates where the overlay will be attached
+Positioning            | positioning      | `top-left` | Where the overlay is placed with respect to *Position*
+Template               | template         |            | HTML template for overlay content
+
+Note that *Name* property is not required, but it will be generated automatically if not provided, therefore if you want it to be stored in a Parameter you will not recognize which overlay the name belongs to if you do not provide it.
+
+Instead of configuring the overlays in the Overlay Groups property, it is possible to provide them via a Data Source (see [Data Source Mapping](https://github.com/smartcommunitylab/cyclotron/wiki/OpenLayers-Map-Widget#data-source-mapping)).
 
 ### Controls
 Controls are graphical elements on a fixed position over the map. They can provide user input or information.
@@ -72,6 +91,37 @@ ZoomToExtent  | Button for zooming to an extent (default is zooming to zoom 0)
 More information on controls can be found in the [OpenLayers API documentation](http://openlayers.org/en/latest/apidoc/ol.control.html), e.g. CSS classes to modify control styles.
 
 ### Data Source Mapping
+As an alternative to *Overlay Groups* property, a Data Source can also be used to provide overlays for the map. In this case, a mapping must be provided for the Widget to correctly read the dataset. The dataset structure differs a bit from the Data Sources for the other Widgets. It recalls the same structure of the *Overlay Groups* property, i.e., an array of groups, each one having a unique name, the optional name of an overlay selected at loading and an array of overlays with their own properties (coordinates, CSS class, HTML template, etc.).
+
+The Data Source must return a result in this format:
+
+```
+[{
+    "groupID": "g1",                                   //unique group name
+    "selectedOverlay": "ov1",                          //optional
+    "overlays": [{                                     //list of overlays
+            "css": "my-css-class",
+            "cssSelected": "my-css-class-sel",
+            "id": "ov1",
+            "content": "<div>Overlay content</div>",
+            "coordinates": [11, 46],
+            "positioning": "top-left"
+        },
+        {
+            "css": "my-css-class",
+            "cssSelected": "my-css-class-sel",
+            "id": "ov2",
+            "content": "<div>Overlay content</div>",
+            "coordinates": [10, 45],
+            "positioning": "bottom-right"
+        }
+    ]
+}]
+```
+
+The following Data Source Mapping properties specify which dataset fields contain the pieces of data necessary for configuring the overlays:
+
+
 
 ### Specific Events
 Events generated exclusively by the OpenLayers Widget (see [Parameter-based Interaction](https://github.com/smartcommunitylab/cyclotron/wiki/Parameter-based-Interaction) page). They produce a value that will be stored in the given Parameter. Note that Parameters must be defined beforehand in the Parameters section of the dashboard.
