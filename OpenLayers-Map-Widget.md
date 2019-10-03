@@ -46,7 +46,7 @@ VectorTile | VectorTile      | No  |
 The configuration of sources is described in the documentation of [OpenLayers API](https://openlayers.org/en/v4.6.5/apidoc/ol.source.html). Note that the *Configuration* property can contain JavaScript code (see examples).
 
 ### Overlay Groups
-Overlays are elements that will be displayed over the map and attached to a given position. Each of them can have its own style, positioning and content. They are selectable and the Name of the selected overlays can be stored in a Parameter (see [Specific Events](https://github.com/smartcommunitylab/cyclotron/wiki/OpenLayers-Map-Widget#specific-events)).
+Overlays are elements that will be displayed over the map and attached to a given position. Each of them can have its own style, positioning and content. They can be interactive, that is, you can click on them and use Parameters to store the Name of the selected overlays (see [Specific Events](https://github.com/smartcommunitylab/cyclotron/wiki/OpenLayers-Map-Widget#specific-events)).
 
 Every overlay must be part of a *group*, even if there is only one group on the map, and each group of overlays can have one overlay selected at a time. Let's say you want to place some red circles on cities and change them to blue when you click on them: if you want to have only one blue city at a time, you can have all the overlays in one group; if you want to have any number of blue cities at a time, you must add every city in a different group.
 
@@ -155,23 +155,45 @@ Note that if the Data Source provides more than one group, each object in the ar
 
 ### Specific Events
 Events generated exclusively by the OpenLayers Widget (see [Parameter-based Interaction](https://github.com/smartcommunitylab/cyclotron/wiki/Parameter-based-Interaction) page). They produce a value that will be stored in the given Parameter. Note that Parameters must be defined beforehand in the Parameters section of the dashboard.
-If the slider has two handles, you can use the *Section* property to specify which handle will generate the event.
 
-Event             | Value
------------------ | ---------
-`clickOnOverlay`  | Name of the overlay clicked
-`clickOnWMSLayer` | Feature Info
+The subproperty *Section* can be used to specify the name of the map portion that triggers the event. If the event is triggered by the map itself, you can leave this option empty.
 
-TODO.............
+Event             | Value                       | Section
+----------------- | --------------------------- | --------------------------
+`clickOnOverlay`  | Name of the overlay clicked | Name of an overlay group (e.g. "g1")
+`clickOnWMSLayer` | Feature Info (uses [getGetFeatureInfoUrl](https://openlayers.org/en/v4.6.5/apidoc/ol.source.ImageWMS.html#getGetFeatureInfoUrl)) | Name of a WMS layer (e.g. "topp:states")
 
 ## Examples
+Many examples of maps can be found on the [OpenLayers website](https://openlayers.org/en/v4.6.5/examples/), although not all of them are reproducible with Cyclotron.
 
+Although *Configuration* property has the structure of a JSON object in the editor, it is a JavaScript string that is evaluated at dashboard loading, therefore it can contain JavaScript code (e.g. object instantiation).
 
-
-
-
-### Basic slider with four pips matching slider values
-
-```
+### OSM layer and WMS layer
 
 ```
+{
+    "center": {
+        "x": "11.123251",
+        "y": "46.044685"
+    },
+    "controls": [{
+        "control": "Zoom"
+    }],
+    "layers": [{
+        "source": {
+            "name": "OSM"
+        },
+        "type": "Tile"
+    }, {
+        "source": {
+            "configuration": "{\r\n    \"url\": \"http://my.geoserver.com/wms\",\r\n    \"params\": {\r\n        \"FORMAT\": \"image/png\",\r\n        \"VERSION\": \"1.1.1\",\r\n        \"STYLES\": \"\",\r\n        \"LAYERS\": \"topp:states\"}\r\n}",
+            "name": "ImageWMS"
+        },
+        "type": "Image"
+    }],
+    "widget": "openLayersMap",
+    "zoom": 8
+}
+```
+
+### Default OSM layer and some overlays
