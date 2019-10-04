@@ -197,3 +197,101 @@ Although *Configuration* property has the structure of a JSON object in the edit
 ```
 
 ### Default OSM layer and some overlays
+This example uses air quality data stations located in Trentino to illustrate how to configure selectable overlays. Each overlay is positioned over a station and is represented as a circle whose color is assigned randomly among five options. As an overlay is clicked on, it becomes the currently selected one and the circle enlarges. The ID of the currently selected overlay is held by the Parameter "currentStation". When you select an overlay, "currentStation" is updated and such update triggers the refresh of the Data Source, which in turn changes the color and template of the overlays.
+
+The following dashboard components are required:
+
+- Parameter:
+```
+{
+    "name": "currentStation",
+    "defaultValue": "7"
+}
+```
+
+- CSS Style:
+```
+.station {
+    opacity: .8;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.station.sel {
+    width: 70px !important;
+    height: 70px !important;
+    border: 2px solid #ddd;
+    padding: 20px 20px;
+    margin: auto;
+}
+
+.station.level1 {
+    background-color: #7BBB6D;
+}
+.station.level2 {
+    background-color: #BBCE55;
+}
+.station.level3 {
+    background-color: #EDC12F;
+}
+.station.level4 {
+    background-color: #F09227;
+}
+.station.level5 {
+    background-color: #E64770;
+}
+```
+
+- JSON Data Source
+  - Name: `air-quality-stations`
+  - URL: `https://am-test.smartcommunitylab.it/dss/services/ariadb/Stations`
+  - Post-Processor:
+  ```
+  e = function(dataSet){
+      res = [];
+      var stations = dataSet.Entries.Entry; //array of objects with keys: id, name, X, Y
+      
+      _.each(stations, (station) => {
+          var level = Math.floor(Math.random() * (6 - 1)) + 1;
+          station.css = 'station level' + level;
+          station.cssSelected = 'sel';
+          station.template = '<div>' + level + '</div>';
+      });
+      stationGroup = {};
+      stationGroup.currentlySelected = '7';
+      stationGroup.stationOverlays = stations;
+      res.push(stationGroup);
+      return res;
+  }
+  ```
+  - Subscription to Parameters: `currentStation`
+- OpenLayers Map Widget:
+```
+{
+    "center": {
+        "x": "11.123251",
+        "y": "46.044685"
+    },
+    "dataSource": "air-quality-stations",
+    "dataSourceMapping": {
+        "cssClassField": "css",
+        "cssClassOnSelectionField": "cssSelected",
+        "initiallySelectedField": "currentlySelected",
+        "overlayIdField": "id",
+        "overlayListField": "stationOverlays",
+        "templateField": "template",
+        "xField": "X",
+        "yField": "Y"
+    },
+    "specificEvents": [{
+        "event": "clickOnOverlay",
+        "paramName": "currentStation"
+    }],
+    "widget": "openLayersMap",
+    "zoom": 11
+}
+```
