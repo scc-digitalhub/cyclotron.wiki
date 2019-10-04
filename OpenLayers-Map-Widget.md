@@ -168,7 +168,7 @@ Many examples of maps can be found on the [OpenLayers website](https://openlayer
 
 Although *Configuration* property has the structure of a JSON object in the editor, it is a JavaScript string that is evaluated at dashboard loading, therefore it can contain JavaScript code (e.g. object instantiation).
 
-### OSM layer and WMS layer
+### OSM layer and WMS layer with zoom control
 
 ```
 {
@@ -295,3 +295,7 @@ The following dashboard components are required:
     "zoom": 11
 }
 ```
+
+### Parametric ImageWMS layer
+
+### Vector layer with GeoJSON features
