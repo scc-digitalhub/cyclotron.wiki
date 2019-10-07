@@ -370,3 +370,177 @@ The WMS layer configuration is repeated below for easier reading:
 ```
 
 ### Vector layer with GeoJSON features
+This example reproduces [GeoJSON example](https://openlayers.org/en/v4.6.5/examples/geojson.html).
+
+In order to add GeoJSON features to the OpenLayers widget, you can either pass it an array of [Feature](https://openlayers.org/en/v4.6.5/apidoc/ol.Feature.html) or the URL of a GeoJSON file. In the first case, features can be added as a script in the Scripts section of the dashboard:
+
+```
+var geoJsonFeatures = {
+    "type": "FeatureCollection",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "EPSG:3857"
+        }
+    },
+    "features": [{
+        "type": "Feature",
+        "geometry": {
+            "type": "Point",
+            "coordinates": [0, 0]
+        }
+    }, {
+        "type": "Feature",
+        "geometry": {
+            "type": "LineString",
+            "coordinates": [[4e6, -2e6], [8e6, 2e6]]
+        }
+    }, {
+        "type": "Feature",
+        "geometry": {
+            "type": "LineString",
+            "coordinates": [[4e6, 2e6], [8e6, -2e6]]
+        }
+    }, {
+        "type": "Feature",
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-5e6, -1e6], [-4e6, 1e6], [-3e6, -1e6]]]
+        }
+    }, {
+        "type": "Feature",
+        "geometry": {
+            "type": "MultiLineString",
+            "coordinates": [
+                [[-1e6, -7.5e5], [-1e6, 7.5e5]],
+                [[1e6, -7.5e5], [1e6, 7.5e5]],
+                [[-7.5e5, -1e6], [7.5e5, -1e6]],
+                [[-7.5e5, 1e6], [7.5e5, 1e6]]
+            ]
+        }
+    }, {
+        "type": "Feature",
+        "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [[[-5e6, 6e6], [-5e6, 8e6], [-3e6, 8e6], [-3e6, 6e6]]],
+              [[[-2e6, 6e6], [-2e6, 8e6], [0, 8e6], [0, 6e6]]],
+              [[[1e6, 6e6], [1e6, 8e6], [3e6, 8e6], [3e6, 6e6]]]
+            ]
+        }
+    }, {
+        "type": "Feature",
+        "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [{
+                "type": "LineString",
+                "coordinates": [[-5e6, -5e6], [0, -5e6]]
+            }, {
+                "type": "Point",
+                "coordinates": [4e6, -5e6]
+            }, {
+                "type": "Polygon",
+                "coordinates": [[[1e6, -6e6], [2e6, -4e6], [3e6, -6e6]]]
+            }]
+        }
+    }]
+}
+```
+
+Then you can add to the map widget a *vector* layer with the following source:
+- Name: Vector
+- Configuration:
+  ```
+  {
+      "features": (new ol.format.GeoJSON()).readFeatures(geoJsonFeatures).concat(new ol.Feature(new ol.geom.Circle([5e6, 7e6], 1e6)))
+  }
+  ```
+  - Notice the use of *geoJsonFeatures* variable that you created in the script
+  - Here *concat()* function is used to add a circle, which is a feature type not supported natively by GeoJSON
+
+As an alternative to adding features as a Script, you can give a URL in the source configuration of the Vector layer. The Configuration property would be:
+```
+{
+    "format": new ol.format.GeoJSON(),
+    "url": "https://path/to/your/geojsonfile.json"
+}
+```
+
+If you want to give the features a proper style, you can use the Style Function property to provide a [StyleFunction](https://openlayers.org/en/v4.6.5/apidoc/ol.html#.StyleFunction):
+
+```
+e = function(feature) {
+    var image = new ol.style.Circle({
+        radius: 5,
+        fill: null,
+        stroke: new ol.style.Stroke({color: 'red', width: 1})
+    });
+    
+    var styles = {
+        'Point': new ol.style.Style({
+            image: image
+        }),
+        'LineString': new ol.style.Style({
+            stroke: new ol.style.Stroke({
+                color: 'green',
+                width: 1
+            })
+        }),
+        'MultiLineString': new ol.style.Style({
+            stroke: new ol.style.Stroke({
+                color: 'green',
+                width: 1
+            })
+        }),
+        'MultiPoint': new ol.style.Style({
+            image: image
+        }),
+        'MultiPolygon': new ol.style.Style({
+            stroke: new ol.style.Stroke({
+                color: 'yellow',
+                width: 1
+            }),
+            fill: new ol.style.Fill({
+                color: 'rgba(255, 255, 0, 0.1)'
+            })
+        }),
+        'Polygon': new ol.style.Style({
+            stroke: new ol.style.Stroke({
+                color: 'blue',
+                lineDash: [4],
+                width: 3
+            }),
+                fill: new ol.style.Fill({
+                color: 'rgba(0, 0, 255, 0.1)'
+            })
+        }),
+        'GeometryCollection': new ol.style.Style({
+            stroke: new ol.style.Stroke({
+                color: 'magenta',
+                width: 2
+            }),
+            fill: new ol.style.Fill({
+                color: 'magenta'
+            }),
+            image: new ol.style.Circle({
+                radius: 10,
+                fill: null,
+                stroke: new ol.style.Stroke({
+                    color: 'magenta'
+                })
+            })
+        }),
+        'Circle': new ol.style.Style({
+            stroke: new ol.style.Stroke({
+                color: 'red',
+                width: 2
+            }),
+                fill: new ol.style.Fill({
+                color: 'rgba(255,0,0,0.2)'
+            })
+        })
+    };
+    
+    return styles[feature.getGeometry().getType()];
+}
+```
