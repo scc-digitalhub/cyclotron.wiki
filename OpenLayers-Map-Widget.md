@@ -544,3 +544,27 @@ e = function(feature) {
     return styles[feature.getGeometry().getType()];
 }
 ```
+
+## Notes
+You might notice that some layers displaying images fetched via HTTP requests (e.g. ImageWMS sources) might refresh only at page reload or when the map is zoomed in or out. This happens because the browser is caching previous results and does not automatically perform a new request if the URL is unchanged. One way to avoid the use of cached content is to make every URL unique by adding a parameter that changes every time you need a refresh.
+
+In this example:
+```
+"layers": [{
+    "source": {
+        "configuration": "{
+            \"url\": \"http://my.geoserver.com/wms\",
+            \"params\": {
+                \"FORMAT\": \"image/png\",
+                \"LAYERS\": \"my:layer\",
+                \"requestVersion\": \"#{reqVersion}\"
+            }
+        }",
+        "name": "ImageWMS"
+    },
+    "type": "Image"
+}],
+"parameterSubscription": ["reqVersion"]
+```
+
+the map widget subscribes to the Parameter *reqVersion* and its WMS layer adds it to the parameters that will be appended to the WMS server URL. The server will ignore it, but whenever *reqVersion* is updated, the browser will find that the URL has changed and request new content.
