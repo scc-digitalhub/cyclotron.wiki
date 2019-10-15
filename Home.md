@@ -4,7 +4,8 @@ This is a fork of [Expedia's Cyclotron repository](https://github.com/ExpediaInc
   * [Time slider](https://github.com/smartcommunitylab/cyclotron/wiki/Time-Slider-Widget)
   * [OpenLayers map](https://github.com/smartcommunitylab/cyclotron/wiki/OpenLayers-Map-Widget)
   * [Google Charts](https://github.com/smartcommunitylab/cyclotron/wiki/Google-Charts-Widget)
-  * Widget container
+  * [Deck.gl]()
+  * [Widget container](https://github.com/smartcommunitylab/cyclotron/wiki/Widget-Container)
 * Data Sources
   * [OData](https://github.com/smartcommunitylab/cyclotron/wiki/OData-Data-Source)
 * [Parameter-based Interaction](https://github.com/smartcommunitylab/cyclotron/wiki/Parameter-based-Interaction)
