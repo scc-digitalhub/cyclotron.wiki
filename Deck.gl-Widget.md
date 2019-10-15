@@ -8,14 +8,14 @@ Additional Deck Properties | additionalDeckProps  | Additional supported Deck pr
 Layers                     | layers               | Deck layers
 
 ### Layers
-Layers defines a set of transparent overlays, each one representing a data collection that will be added to the deck. Layers can be interactive if the appropriate event (e.g. on click, on hover, on drag) handlers are configured (see [Adding interactivity](https://deck.gl/#/documentation/developer-guide/adding-interactivity)).
+Layers property defines a set of transparent overlays, each one representing a data collection that will be added to the deck. Layers can be interactive if the appropriate event (e.g. on click, on hover, on drag) handlers are configured (see [Adding interactivity](https://deck.gl/#/documentation/developer-guide/adding-interactivity)).
 
 Deck.gl provides several layer types. The widget currently supports all the [Core Layers](https://deck.gl/#/documentation/deckgl-api-reference/layers/overview).
 
-Property                 | JSON Key         | Description
+Property                 | JSON Key         | Default | Description
 ------------------------ | ---------------- | --------------
-**Type**                 | **type**         | Layer type (required)
-Configuration Properties | configProperties | Object with layer properties. Despite having the structure of a JSON object in the editor, it is a JavaScript string that is evaluated at dashboard loading, therefore it can contain JavaScript (e.g. functions). See [supported properties](https://deck.gl/#/documentation/deckgl-api-reference/layers/overview) (note that they may vary depending on the layer type).
-Use Data Source          | useDataSource    | Use the Data Source to provide data for this layer (alternative to `data` property). The data will be used for the first layer found with this property set to true.
+**Type**                 | **type**         |         | Layer type (required)
+Configuration Properties | configProperties |         | Object with layer properties. Despite having the structure of a JSON object in the editor, it is a JavaScript string that is evaluated at dashboard loading, therefore it can contain JavaScript (e.g. functions). See [supported properties](https://deck.gl/#/documentation/deckgl-api-reference/layers/overview) (note that they may vary depending on the layer type).
+Use Data Source          | useDataSource    | false   | Use the Data Source to provide data for this layer (alternative to `data` property). The data will be used for the first layer found with this property set to true.
 
 ## Examples
