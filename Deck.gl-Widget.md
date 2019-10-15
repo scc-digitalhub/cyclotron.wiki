@@ -1,4 +1,4 @@
-The Deck.gl Widget wraps [Deck.gl](https://deck.gl/#/) to create a stack of visual layers, usually representing geographical data. The following table illustrates the configuration properties available (required properties are marked in **bold**).
+The Deck.gl Widget wraps [Deck.gl](https://deck.gl/#/) to create a stack of visual layers, usually representing geographical data. The following table illustrates the configuration properties available.
 
 Property                   | JSON Key             | Description
 -------------------------- | -------------------- | --------------
@@ -14,7 +14,7 @@ Deck.gl provides several layer types. The widget currently supports all the [Cor
 
 Property                 | JSON Key         | Description
 ------------------------ | ---------------- | --------------
-**Type                   | **type**         | Layer type (required)
+**Type**                 | **type**         | Layer type (required)
 Configuration Properties | configProperties | Object with layer properties. Despite having the structure of a JSON object in the editor, it is a JavaScript string that is evaluated at dashboard loading, therefore it can contain JavaScript (e.g. functions). See [supported properties](https://deck.gl/#/documentation/deckgl-api-reference/layers/overview) (note that they may vary depending on the layer type).
 Use Data Source          | useDataSource    | Use the Data Source to provide data for this layer (alternative to `data` property). The data will be used for the first layer found with this property set to true.
 
