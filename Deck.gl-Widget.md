@@ -16,6 +16,24 @@ Property                 | JSON Key         | Default | Description
 ------------------------ | ---------------- | ------- | --------------
 **Type**                 | **type**         |         | Layer type (required)
 Configuration Properties | configProperties |         | Object with layer properties. Despite having the structure of a JSON object in the editor, it is a JavaScript string that is evaluated at dashboard loading, therefore it can contain JavaScript (e.g. functions). See [supported properties](https://deck.gl/#/documentation/deckgl-api-reference/layers/overview) (note that they may vary depending on the layer type).
-Use Data Source          | useDataSource    | false   | Use the Data Source to provide data for this layer (alternative to `data` property). The data will be used for the first layer found with this property set to true.
+Use Data Source          | useDataSource    | `false` | Use the Data Source to provide data for this layer (alternative to `data` property). The data will be used for the first layer found with this property set to true.
 
 ## Examples
+### Basic ScatterplotLayer
+This example implements the snippet used on Deck.gl [Getting Started](https://deck.gl/#/documentation/getting-started/using-standalone) page.
+
+Create a new Data source:
+- Type: JavaScript
+- Processor:
+
+```
+e = function(promise){
+    return [{
+        "position": [-122.45, 37.8],
+        "color": [Math.floor(Math.random() * Math.floor(256)), 0, 0], //random red
+        "radius": 100000
+    }];
+}
+```
+
+- Auto-Refresh: 5
