@@ -15,7 +15,7 @@ Deck.gl provides several layer types. The widget currently supports all the [Cor
 Property                 | JSON Key         | Default | Description
 ------------------------ | ---------------- | ------- | --------------
 **Type**                 | **type**         |         | Layer type (required)
-Configuration Properties | configProperties |         | Object
+Configuration Properties | configProperties |         | Object with layer properties. Despite having the structure of a JSON object in the editor, it is a JavaScript string that is evaluated at dashboard loading, therefore it can contain JavaScript (e.g. functions). See [supported properties](https://deck.gl/#/documentation/deckgl-api-reference/layers/overview) (note that they may vary depending on the layer type).
 Use Data Source          | useDataSource    | false   | Use the Data Source to provide data for this layer (alternative to `data` property). The data will be used for the first layer found with this property set to true.
 
 ## Examples
