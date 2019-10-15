@@ -22,7 +22,7 @@ Use Data Source          | useDataSource    | `false` | Use the Data Source to p
 ### Basic ScatterplotLayer
 This example implements the snippet used on Deck.gl [Getting Started](https://deck.gl/#/documentation/getting-started/using-standalone) page.
 
-Create a new Data source:
+Create a new Data Source:
 - Type: JavaScript
 - Processor:
 
@@ -37,3 +37,18 @@ e = function(promise){
 ```
 
 - Auto-Refresh: 5
+
+Create a new Deck.gl widget:
+- Data Source: the one you just created
+- Longitude: -122.45
+- Latitude: 37.8
+- Zoom: 4
+- ScatterplotLayer:
+  - Configuration Properties (functions can also be defined in the Scripts section of the dashboard and referenced here):
+  ```
+  {
+      "getFillColor": d => d.color,
+      "getRadius": d => d.radius
+  }
+  ```
+  - Use Data Source: true
