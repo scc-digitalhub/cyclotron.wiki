@@ -20,7 +20,7 @@ Use Data Source          | useDataSource    | `false` | Use the Data Source to p
 
 ## Examples
 ### Basic ScatterplotLayer
-This example implements the snippet used on Deck.gl [Getting Started](https://deck.gl/#/documentation/getting-started/using-standalone) page.
+This example adapts the snippet used on Deck.gl [Getting Started](https://deck.gl/#/documentation/getting-started/using-standalone) page. The Data Source provides data to create a circle whose color is changed at every Data Source refresh (5 seconds).
 
 Create a new Data Source:
 - Type: JavaScript
@@ -52,3 +52,23 @@ Create a new Deck.gl widget:
   }
   ```
   - Use Data Source: true
+
+### Adding a tooltip
+To add a tooltip (or any other Deck event handler) you can use *Additional Deck Properties* property (see documentation about the [picking info object](https://deck.gl/#/documentation/developer-guide/adding-interactivity?section=the-picking-info-object)):
+
+```
+{
+    "getTooltip": tooltipFunc
+}
+```
+
+In the Scripts section, define a function `tooltipFunc` that returns a div with the mouse position:
+
+```
+tooltipFunc = function(info){
+    return {
+        html: ('<div>' + info.x + ', ' + info.y + '</div>'),
+        style: {'background-color': 'yellow'}
+    }
+}
+```
